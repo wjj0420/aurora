@@ -1,0 +1,1 @@
+mpirun -np 1 python3 src/gym/stable_solve.py

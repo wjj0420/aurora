@@ -1,0 +1,7 @@
+cd src
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(pwd)/core/
+./app/pccserver recv 9000
+
+PYTHON_EXECUTABLE=/home/wyq/miniconda3/envs/tf114/bin/python 
+PYTHONPATH=/home/wyq/miniconda3/envs/tf114/lib/python3.6/site-packages:/home/wyq/×ÀÃæ/PCC-RL/src/udt-plugins/testing/:$PYTHONPATH 
+./app/pccclient send 127.0.0.1 9000 --pcc-rate-control=python -pyhelper=loaded_client -pypath=/home/wyq/×ÀÃæ/PCC-RL/src/udt-plugins/testing/ --history-len=10 --pcc-utility-calc=linear --model-path=/home/wyq/×ÀÃæ/PCC-RL/pcc_saved_model/
